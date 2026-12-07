@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Encabezado con flecha de regreso -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:id="@+id/btnBack"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:text="←"
+                android:textSize="32sp"
+                android:gravity="center"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Regresar" />
+
+            <TextView
+                android:id="@+id/tvBack"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="← Volver"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:padding="8dp"
+                android:visibility="gone"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Completa tu perfil"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:gravity="center" />
+
+            <View
+                android:layout_width="48dp"
+                android:layout_height="48dp" />
+
+        </LinearLayout>
+
+        <!-- Descripción -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Cuéntanos un poco sobre ti para personalizar tu experiencia."
+            android:textSize="14sp"
+            android:gravity="center"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Foto de perfil -->
+        <ImageView
+            android:id="@+id/ivProfilePhoto"
+            android:layout_width="110dp"
+            android:layout_height="110dp"
+            android:layout_gravity="center"
+            android:src="@android:drawable/ic_menu_camera"
+            android:background="#DDDDDD"
+            android:scaleType="centerInside"
+            android:padding="25dp"
+            android:contentDescription="Foto de perfil" />
+
+        <Button
+            android:id="@+id/btnSelectPhoto"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="Agregar foto"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Nombre -->
+        <EditText
+            android:id="@+id/etFirstName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Nombre(s)"
+            android:inputType="textPersonName"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Apellidos -->
+        <EditText
+            android:id="@+id/etLastName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Apellidos"
+            android:inputType="textPersonName"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Nombre de usuario -->
+        <EditText
+            android:id="@+id/etUsername"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Nombre de usuario"
+            android:inputType="text"
+            android:layout_marginBottom="4dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ejemplo: chino_123. Debe ser único."
+            android:textSize="12sp"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Correo electrónico -->
+        <EditText
+            android:id="@+id/etProfileEmail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Correo electrónico"
+            android:inputType="textEmailAddress"
+            android:focusable="false"
+            android:clickable="false"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Institución -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Institución"
+            android:textStyle="bold"
+            android:layout_marginBottom="6dp" />
+
+        <Spinner
+            android:id="@+id/spInstitution"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:entries="@array/institution_options"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Modalidad -->
+        <TextView
+            android:id="@+id/tvModality"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Modalidad"
+            android:textStyle="bold"
+            android:layout_marginBottom="6dp"
+            android:visibility="gone" />
+
+        <Spinner
+            android:id="@+id/spModality"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:entries="@array/modality_options"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone" />
+
+        <!-- Carrera -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Carrera"
+            android:textStyle="bold"
+            android:layout_marginBottom="6dp" />
+
+        <!-- Selector para completar el perfil -->
+        <Spinner
+            android:id="@+id/spCareer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:entries="@array/career_options"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Carrera guardada: se muestra al consultar el perfil -->
+        <TextView
+            android:id="@+id/tvCareerSaved"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="12dp"
+            android:textSize="16sp"
+            android:background="?android:attr/editTextBackground"
+            android:visibility="gone"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Guardar perfil -->
+        <Button
+            android:id="@+id/btnSaveProfile"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Guardar perfil" />
+
+        <!-- Cambiar contraseña -->
+        <Button
+            android:id="@+id/btnChangePassword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Cambiar contraseña"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="24dp" />
+
+    </LinearLayout>
+
+</ScrollView>
